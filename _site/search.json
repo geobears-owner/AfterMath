@@ -1,0 +1,51 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "AfterMath",
+    "section": "",
+    "text": "A Math Blog Post AI\n\n\nWhere am I?\nThis is AfterMath; a blog exploring interesting topics in mathematics, physics, ML and more. The emphasis is on providing short expositions which convey the core ideas and motivation behind mathematical discoveries which I have found fascinating. In this era of AI mathematics, I’ve realised that what I value most about mathematics is receiving \\(\\&\\) even more in sharing understanding. Coming to understand a proof will always be a timeless joy of beautiful mathematics; no matter where those proofs come from. That is what this project is devoted towards. I hope you’ll come along with me in my journey reading through pretty mathematics.\nExpositions Course Notes Publications Other Writing\n\n\nWho are you?\nGeobear is a bear halfway through his mathematics undergraduate education at the Australian National University. In his spare time, he enjoys running into walls, smashing the shuttle into the net, and cooking “food”.\n\n\n\nRecent Articles\nBrowse some of my musings on various topics here.\n\n\n\n\n\n\n\n\n\n\nFunctional Equation of the Riemann Zeta function\n\n\n\nExposition\n\nNumber Theory\n\n\n\n\nAnalytic Continuation of Zeta\n\n\n\n\n\n\nNov 27, 2026\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "Notes.html",
+    "href": "Notes.html",
+    "title": "Notes",
+    "section": "",
+    "text": "Mathematical Notes\nThese are some notes I’ve taken for courses at the ANU. I have tried to make them more palatable and intuitive than the formal lecture notes (which are often constrained to be entirely precise and rigorous).\nThese guides are written as though I was writing to my younger self; addressing all the things I didn’t fully grasp or understand better now. When revisiting my old notes I often realised that with some time I have come to understand the content more deeply now, even compared to when I was feeling on top of the course. I hope these study guides may benefit \\(\\ge 1\\) person.\n\n\n\n\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "Expositions.html",
+    "href": "Expositions.html",
+    "title": "Expositions",
+    "section": "",
+    "text": "These are some notes I’ve taken on my own, taking up the advice that writing down what one knows is a good practice to reinforce understanding. If along the way I can interest others, all the better."
+  },
+  {
+    "objectID": "Posts/Expositions/Ep1.html",
+    "href": "Posts/Expositions/Ep1.html",
+    "title": "Functional Equation of the Riemann Zeta function",
+    "section": "",
+    "text": "Euler’s product formula for \\(\\zeta\\)\n\n\nPoisson Formula\n\n\nAnalytic Continuation of \\(\\Gamma(s)\\)\n\n\nZeroes, Poles, \\(\\zeta(2k)\\) and \\(\\zeta(-n)\\)"
+  },
+  {
+    "objectID": "Expositions.html#preview",
+    "href": "Expositions.html#preview",
+    "title": "Expositions",
+    "section": "",
+    "text": "These are some notes I’ve taken on my own, taking up the advice that writing down what one knows is a good practice to reinforce understanding. If along the way I can interest others, all the better."
+  },
+  {
+    "objectID": "Posts/Expositions/Ep1.html#poissons-formula",
+    "href": "Posts/Expositions/Ep1.html#poissons-formula",
+    "title": "Functional Equation of the Riemann Zeta function",
+    "section": "Poisson’s Formula",
+    "text": "Poisson’s Formula"
+  },
+  {
+    "objectID": "Posts/Expositions/Ep1.html#analytic-continuation-of-gammas",
+    "href": "Posts/Expositions/Ep1.html#analytic-continuation-of-gammas",
+    "title": "Functional Equation of the Riemann Zeta function",
+    "section": "Analytic Continuation of \\(\\Gamma(s)\\)",
+    "text": "Analytic Continuation of \\(\\Gamma(s)\\)"
+  }
+]

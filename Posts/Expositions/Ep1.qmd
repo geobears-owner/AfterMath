@@ -1,0 +1,20 @@
+---
+title: "Functional Equation of the Riemann Zeta function"
+description: "Analytic Continuation of Zeta"
+author: "Geobear"
+date: 2026-11-27
+categories: [Exposition, Number Theory]
+---
+
+# Euler's product formula for $\zeta$
+
+# Prerequisite
+## Poisson's Formula
+## Analytic Continuation of $\Gamma(s)$
+
+# Take 1: The Functional Equation
+
+# Take 2: The Functional Equation
+
+# Zeroes, Poles, $\zeta(2k)$ and $\zeta(-n)$
+

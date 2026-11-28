@@ -1,0 +1,36 @@
+project:
+  type: website
+
+website:
+  title: "AfterMath"
+  description: "Math exposition in the Age of AI"
+  navbar:
+    background: "#263B50"
+    foreground: "#F7F6F2"
+    left:
+      - href: index.qmd
+        text: Home
+      - href: Notes.qmd
+        text: Course Notes
+      - href: Expositions.qmd
+        text: Writings
+      - href: Publications.qmd
+        text: Publications
+      - href: Other.qmd
+        text: Other Writing
+
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    toc: true
+    toc-depth: 3
+    html-math-method: mathjax
+    smooth-scroll: true
+execute:
+  freeze: auto
+
+
+
+
+

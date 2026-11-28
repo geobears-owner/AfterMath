@@ -1,0 +1,32 @@
+---
+title: "AfterMath"
+
+listing:
+  contents: Posts
+  sort: "date desc"
+  type: default
+  categories: true
+  fields:
+    - title
+    - date
+    - description
+    - categories
+  max-items: 6
+---
+::: {.hero}
+<p class="eyebrow">A Math Blog Post AI</p>
+
+# Where am I?
+This is AfterMath; a blog exploring interesting topics in mathematics, physics, ML and more. The emphasis is on providing short expositions which convey the core ideas and motivation behind mathematical discoveries which I have found fascinating. In this era of AI mathematics, I've realised that what I value most about mathematics is receiving $\&$ even more in sharing understanding. Coming to understand a proof will always be a timeless joy of beautiful mathematics; no matter where those proofs come from. That is what this project is devoted towards. I hope you'll come along with me in my journey reading through pretty mathematics.
+
+[Expositions](Expositions.qmd){.btn .btn-primary}
+[Course Notes](Notes.qmd){.btn .btn-primary}
+[Publications](Publications.qmd){.btn .btn-primary}
+[Other Writing](Other.qmd){.btn .btn-primary}
+
+# Who are you?
+Geobear is a bear halfway through his mathematics undergraduate education at the Australian National University. In his spare time, he enjoys running into walls, smashing the shuttle into the net, and cooking "food".
+:::
+
+# Recent Articles
+Browse some of my musings on various topics here.

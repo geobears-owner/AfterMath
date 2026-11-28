@@ -1,0 +1,9 @@
+---
+title: "Primes and the Zeta function"
+description: "Analytic Continuation of Zeta"
+author: "Geobear"
+date: 2026-11-27
+categories: [Exposition, Number Theory]
+---
+
+#  

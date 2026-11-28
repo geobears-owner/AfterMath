@@ -1,0 +1,19 @@
+---
+title: "Expositions"
+description: "Writings on interesting topics for my own benefit"
+
+listing:
+  contents: Posts/Expositions
+  sort: "date desc"
+  type: default
+  categories: true
+  fields:
+    - title
+    - date
+    - description
+    - categories
+---
+
+## Preview
+These are some notes I've taken on my own, taking up the advice that writing down what one knows is a good practice to reinforce understanding. If along the way I can interest others, all the better. 
+

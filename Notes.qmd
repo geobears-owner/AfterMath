@@ -1,0 +1,22 @@
+---
+title: "Notes"
+description: "ANU Lecture Notes"
+
+listing:
+  contents: Posts/Course Notes
+  sort: "date desc"
+  type: default
+  categories: true
+  fields:
+    - title
+    - date
+    - description
+    - categories
+---
+
+# Mathematical Notes
+These are some notes I've taken for courses at the ANU. I have tried to make them more palatable and intuitive than the formal lecture notes (which are often constrained to be entirely precise and rigorous).
+
+These guides are written as though I was writing to my younger self; addressing all the things I didn't fully grasp or understand better now. When revisiting my old notes I often realised that with some time I have come to understand the content more deeply now, even compared to when I was feeling on top of the course. I hope these study guides may benefit $\ge 1$ person.
+
+
