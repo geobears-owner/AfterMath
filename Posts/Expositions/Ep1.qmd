@@ -1,6 +1,6 @@
 ---
-title: "Functional Equation of the Riemann Zeta function"
-description: "Analytic Continuation of Zeta"
+title: "Analytic Continuation of the Riemann Zeta function"
+description: "The FE for $\zeta(s)$"
 author: "Geobear"
 date: 2026-11-27
 categories: [Exposition, Number Theory]
@@ -8,7 +8,7 @@ categories: [Exposition, Number Theory]
 
 When I first began writing this blog post, it was two weeks after the Quasi-Riemann hypothesis paper was dropped by OpenAI. Then, exams (and laziness) got in the way and, before I knew it, the full Riemann hypothesis was proven. After recovering from the grief, I guess this makes this a better time than ever to learn exactly how important this result really is and perhaps get to digesting some of these results.
 
-This is the first of perhaps a dozen posts on $\zeta$. The first half-dozen or so aim to cover the basic classical theory of the $\zeta$ function (mostly following the books of Edwards, Titchmarsh and Apostol, but with some other references) in a (hopefully) self-contained and concise manner. 
+This is the first of perhaps a dozen posts on $\zeta$. The first half-dozen or so aim to cover the basic classical theory of the $\zeta$ function (mostly following the books of Edwards, Titchmarsh and Apostol, but with some other references) in a (hopefully) self-contained and concise manner. Here is an outline for what is to come:
 
 1. Analytic continuation of the $\zeta$ function, 
 2. Hadamard's product formula $\&$ Von Mangoldt's Formula
@@ -22,23 +22,22 @@ Then, the next few posts aim to cover some of the more recent AI breakthroughs;
 7. Improved proportion of zeroes on the line (Claude)
 8. No Siegel Zeroes (OpenAI October 7)
 
-The last four posts hope to give a brief sketch of the quasi-RH when I am finally done digesting them. The only prerequisites assumed will be basic knowledge of complex analysis and real analysis (up to say Analysis 2). 
-
+The last four posts hope to give a brief sketch of the quasi-RH when I am finally done digesting them (this may be several months) For this post, the only prerequisites assumed will be basic knowledge of complex analysis and real analysis.
 
 # Euler's product formula for $\zeta$
-Euler first defined the $\zeta$ function for $\textbf{real}$ $s>1$, with
+The $\zeta$ function was first defined by Euler for $\textbf{real}$ $s>1$, with
 $$
 \begin{aligned}
 \zeta(s) &= \frac{1}{1^s}+\frac{1}{2^s}+\frac{1}{3^s}+\cdots
 \end{aligned}
 $$
-and gained international celebrity by finding the values of $\zeta$ at all even integers
+and Euler then gained international celebrity by finding the values of $\zeta$ at all even integers
 $$
 \begin{aligned}
-\zeta(2) &= \frac{\pi^2}{6} & \zeta(4) &= \frac{\pi^4}{90} & \zeta(6) &= \frac{\pi^6}{945}
+\zeta(2) &= \frac{\pi^2}{6} & \zeta(4) &= \frac{\pi^4}{90} & \zeta(6) &= \frac{\pi^6}{945} & \cdots
 \end{aligned}
 $$
-To top it all off, in a delightful little argument, he also showed the relationship between this function $\zeta(s)$ and the primes, which will begin our journey.
+To top it all off, in a delightful little argument, he also showed the relationship between this function $\zeta(s)$ and the primes, which will begin our journey. For the sake of a little more generality, we prove this for all complex $s$ with $\text{Re}(s)>1$, as it doesn't require any modifications.
 
 ::: {#thm-Euler}
 For all $s\in \mathbb{C}$ with $\text{Re}(s)>1$, we have
@@ -48,7 +47,7 @@ For all $s\in \mathbb{C}$ with $\text{Re}(s)>1$, we have
 :::
 
 ::: {.proof}
-The idea is very intutive. Let $\text{Re}(s) \ge 1+\delta$ for some $\delta>0$. Then,
+The idea is very intutive. Let $s=\sigma+it$ with $\sigma \ge 1+\delta$ for some $\delta>0$. Then,
 \begin{align*}
 2^{-s}\zeta(s) &= \frac{1}{2^s}+\frac{1}{4^s}+\cdots\\
 (1-2^{-s})\zeta(s) &= \frac{1}{1^s}+\frac{1}{3^s}+\frac{1}{5^s}+\cdots
@@ -57,7 +56,7 @@ where the termwise manipulation is valid because of absolute convergence. What w
 \begin{align*}
 (1-2^{-s})(1-3^{-s})\zeta(s) &= \frac{1}{1^s}+\frac{1}{5^s}+\frac{1}{7^s}+\cdots
 \end{align*}
-Continuing on in this fashion, and sieving out all multiples of any prime $p$, we \textit{expect} that the only remaining term should be $1$ and therefore that:
+Continuing on in this fashion, and sieving out all multiples of any prime $p$, we $\textit{expect}$ that the only remaining term should be $1$ and therefore that:
 \begin{align}
 \zeta(s)\prod_{p\text{ prime}} (1-p^{-s}) = 1
 \end{align}
@@ -65,27 +64,87 @@ Proving this rigorously is not too difficult; if we define
 \begin{align}
 T_n(s) &:= \zeta(s)\prod_{p \le n} (1-p^{-s}) 
 \end{align}
-Then our above computation shows that the only remaining terms in the series are those not divisible by primes $\le n$. In particular, we have that
+Then our above computation shows that the only remaining terms in the series are those not divisible by primes $\le n$. In particular, we have that for any $s$ in the half-plane $\text{Re}(s) \ge 1+\delta$,
 \begin{align*}
-\|T_n-1\| &\le \sum_{k=n+1}^{\infty} \left|\frac{1}{k^s}\right|\\
-&\le \left|\int_{n}^{\infty} x^{-s}\text{ d}x \right|\\
+|T_n(s)-1| &\le \left|\sum_{k=n+1}^{\infty} \frac{1}{k^s}\right|\\
+&\le \int_{n}^{\infty} \left|x^{-s}\right| \text{ d}x \\
 &\le \int_{n}^{\infty} x^{-(1+\delta)}\text{ d}x
 \end{align*}
-and the latter term approaches $0$ as $n \to \infty$. Hence, for each $s$ with $\text{Re}(s) \ge 1+\delta$, $T_n(s)$ is a sequence converging to $1$, and so
+and the latter term approaches $0$ as $n \to \infty$. Hence, uniformly in this plane $T_n(s)$ converges to $1$ and so
 \begin{align}
-\zeta(s) = \frac{1}{\prod_{p\text{ prime}} (1-p^{-s})}
+\zeta(s) &= \prod_{p\text{ prime}} \frac{1}{1-p^{-s}}
 \end{align}
-as desired.
+is justified.
 :::
+Treating the sum
+\begin{align}
+\frac{1}{1^s}+\frac{1}{2^s}+\cdots
+\end{align}
+directly cannot be done for $\text{Re}(s)\le 1$ cannot be done as the sum does not converge. Instead, Riemann turns to analytic continuation of the $\zeta$ function by producing a functional equation that extends the $\zeta$ function beyond the line $\text{Re}(s)=1$. To understand his proof, we need some prerequisites; the Poisson summation formula and some understanding of $\Gamma(s)$. If you are familiar with these, you can freely skip to Section 3.
 
 # Prerequisite
 ## Poisson's Formula
+Here is a delightful little formula;
+:::{#thm-Poisson}
+If $f$ is a function holomorphic in the strip $\{z\in \mathbb{C}:-a<\text{Im}(z)<a\}$ for some $a>0$, and also has decay at infinity $|f(z)|\le \frac{A}{1+|z|^2}$ [^1] then
+\begin{align}
+\sum_{n=-\infty}^{\infty} f(n) = \sum_{n=-\infty}^{\infty} \widehat{f}(n)
+\end{align}
+:::
+[^1]: actually $1+\epsilon$ will do.
+
+::: {.proof}
+$\textbf{Motivation.}$ We want to use contour integration. How can we produce an integral which evaluates to $\sum_{n=-\infty}^{\infty}f(n)$? Well, using the residue theorem, it simply suffices to produce a residue of $\frac{1}{2\pi i}$ at $z=n$ for each $n$, and tack on $f(n)$. This leads us to evaluate the contour integral;
+\begin{align}
+I_N := \int_{R_N} \frac{f(z)}{e^{2\pi i z}-1}\text{ d}z
+\end{align}
+where $R_N$ is the contour with vertices $-(N+\frac{1}{2})-ib, (N+\frac{1}{2})-ib, (N+\frac{1}{2})+ib, -(N+\frac{1}{2})+ib$ traversed in that order for some $0<b<a$. Call the top line $L_2$ and the bottom $L_1$. The residue
+\begin{align}
+\displaystyle \text{Res}_{z=k} \frac{f(z)}{e^{2\pi i z}-1} &= \lim_{z \to k} (z-k) \frac{f(z)}{e^{2\pi i z}-1}\\
+&= f(k) \lim_{z \to k} \frac{z-k}{e^{2\pi i (z-k)}-1} = \frac{f(k)}{2\pi i}
+\end{align}
+Hence, by the residue theorem,
+\begin{align}
+I_N &= \sum_{n=-N}^{N} f(n)
+\end{align}
+Great! Now, the clever idea is to write $\frac{1}{e^{2\pi i z}-1}$ as a geometric series. When $\text{Im}(z)>0$, we have $|e^{2\pi i z}|<1$. As such, since $\displaystyle \frac{1}{w-1}=\sum_{k=0}^{\infty} -w^k$ then
+\begin{align}
+\int_{L_2} \frac{f(z)}{e^{2\pi i z}-1} &= \int_{L_2} -f(z)\sum_{k=0}^{\infty} e^{2\pi i zk}\\
+&= \sum_{k=0}^{\infty} -\int_{L_2} f(z) e^{-2\pi i z (-k)}
+\end{align}
+where the interchange is valid due to the uniform convergence of the geometric series. Now, each function $f(z)e^{2\pi i kz}$ is certaily holomorphic, so by Cauchy's theorem the integral around the rectangle made with the $x$-axis and the line $L_2$
+\begin{align}
+-\int_{L_2} f(z)e^{2\pi i zk} = \int_{-(N+1/2)}^{(N+1/2)} + O(N^{-2})
+\end{align}
+where the $O(N^{-2})$ term comes the decay of $f$ and the ML estimate. Now we have to be slightly careful; we cannot afford to add infinitely many $O(N^{-2})$ terms, so instead we truncate the infinite sum $\sum_{k=0}^{\infty} -\int_{L_2} f(z) e^{-2\pi i z (-k)}$ at $M \approx N^{1/2}$ terms.
+\begin{align}
+\int_{L_2} \frac{f(z)}{e^{2\pi i z}-1} &= \sum_{k=0}^{M} \left[-\int_{L_2} f(z) e^{-2\pi i z (-k)} + O(N^{-2})\right]\\
+&= \sum_{k=0}^{M}  \int_{-(N+1/2)}^{(N+1/2)} f(z) e^{-2\pi i z (-k)}\text{ d}z + O(N^{-2}M)\\
+&= \sum_{k=0}^{M} \int_{-\infty}^{\infty} f(z) e^{-2\pi i z (-k)}\text{ d}z + O(N^{-1}M) + O(N^{-2}M)\\
+&= \sum_{k=0}^{M} \widehat{f}(-k) + O(N^{-1/2})
+\end{align}
+Similarly, on the line $L_1$, we expand the geometric series. However, since $|e^{2\pi i z}|>1$ when $\text{Im}(z)<0$ we instead use $\displaystyle \frac{1}{w-1}=\sum_{n=0}^{\infty} w^{-(n+1)}$. This yields,
+\begin{align}
+\int_{L_1} \frac{f(z)}{e^{2\pi i z}-1} &= \int_{L_1} f(z) \sum_{k=1}^{\infty} e^{-2\pi i zk}
+\end{align}
+Applying the same argument (interchange sum, Cauchy's theorem to integrate along real line, truncating the sum, etc.) we obtain
+\begin{align}
+\int_{L_1} \frac{f(z)}{e^{2\pi i z}-1} &= \sum_{k=0}^{M} \widehat{f}(-k) + O(N^{-1/2})
+\end{align}
+Finally, the integral in $I_N$ along the vertical edges contributes $O(N^{-2})$ error. Overall then, we compare the two values to obtain
+\begin{align}
+\sum_{n=-N}^{N} f(n) &= \sum_{k=-M}^{M} \widehat{f}(k) + O(N^{-1/2})
+\end{align}
+Taking $N \to \infty$ the LHS sum converges because of the decay of $f$. This tells us the sum of Fourier coefficients also converges and indeed their limits are equal; so
+\begin{align}
+\sum_{n=-\infty}^{\infty} f(n) = \sum_{n=-\infty}^{\infty} \widehat{f}(n)
+\end{align}
+:::
+
 ## Analytic Continuation of $\Gamma(s)$
 
-
-
-
 # Take 1: The Functional Equation
+
 
 # Take 2: The Functional Equation
 
