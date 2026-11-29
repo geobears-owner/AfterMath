@@ -6,11 +6,55 @@ date: 2026-11-27
 categories: [Exposition, Number Theory]
 ---
 
+When I first began writing this blog post, it was two weeks after the Quasi-Riemann hypothesis paper was dropped by OpenAI. Then, exams (and laziness) got in the way and, before I knew it, the full Riemann hypothesis was proven. After recovering from the grief, I guess this makes this a better time than ever to learn exactly how important this result really is and perhaps get to digesting some of these results.
+
+This is the first of perhaps a dozen posts on $\zeta$. The first half-dozen or so aim to cover the basic classical theory of the $\zeta$ function (mostly following the books of Edwards, Titchmarsh and Apostol, but with some other references) in a (hopefully) self-contained and concise manner. 
+
+1. Analytic continuation of the $\zeta$ function, 
+2. Hadamard's product formula $\&$ Von Mangoldt's Formula
+3. No zeroes on the line $\Re(s)=1$; The Prime Number Theorem
+4. Classical Zero Free Regions (Vinogradov-Korobov)
+5. The Bohr-Landau Theorem and Lindelof Hypothesis
+6. Proportion of Zeroes on $\Re(s)=\frac{1}{2}$ (Hardy, Selberg)
+
+Then, the next few posts aim to cover some of the more recent AI breakthroughs;
+
+7. Improved proportion of zeroes on the line (Claude)
+8. No Siegel Zeroes (OpenAI October 7)
+
+The last four posts hope to give a brief sketch of the quasi-RH when I am finally done digesting them. The only prerequisites assumed will be basic knowledge of complex analysis and real analysis (up to say Analysis 2). 
+
+
 # Euler's product formula for $\zeta$
+Euler first defined the $\zeta$ function for $\textbf{real}$ $s>1$, with
+$$
+\begin{aligned}
+\zeta(s) &= \frac{1}{1^s}+\frac{1}{2^s}+\frac{1}{3^s}+\cdots
+\end{aligned}
+$$
+and gained international celebrity by finding the values of $\zeta$ at all even integers
+$$
+\begin{aligned}
+\zeta(2) &= \frac{\pi^2}{6} & \zeta(4) &= \frac{\pi^4}{90} & \zeta(6) &= \frac{\pi^6}{945}
+\end{aligned}
+$$
+To top it all off, in a delightful little argument, he also showed the relationship between this function $\zeta(s)$ and the primes, which will begin our journey.
+
+::: {#thm-Euler}
+For all real $s>1$, we have
+\begin{align}
+\zeta(s) &= \prod_{p\text{ prime}} \frac{1}{1-p^{-s}}
+\end{align}
+:::
+
+
 
 # Prerequisite
 ## Poisson's Formula
 ## Analytic Continuation of $\Gamma(s)$
+
+
+
 
 # Take 1: The Functional Equation
 

@@ -2,7 +2,8 @@
   {
     "listing": "/index.html",
     "items": [
-      "/Posts/Expositions/Ep1.html"
+      "/Posts/Expositions/Ep1.html",
+      "/Posts/Expositions/Ep2.html"
     ]
   },
   {
@@ -12,7 +13,8 @@
   {
     "listing": "/Expositions.html",
     "items": [
-      "/Posts/Expositions/Ep1.html"
+      "/Posts/Expositions/Ep1.html",
+      "/Posts/Expositions/Ep2.html"
     ]
   }
 ]
