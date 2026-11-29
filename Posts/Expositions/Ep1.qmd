@@ -44,6 +44,11 @@ For all $s\in \mathbb{C}$ with $\text{Re}(s)>1$, we have
 \begin{align}
 \zeta(s) &= \prod_{p\text{ prime}} \frac{1}{1-p^{-s}}
 \end{align}
+
+{#eq-ZetaProduct}
+
+
+
 :::
 
 ::: {.proof}
@@ -85,7 +90,8 @@ directly cannot be done for $\text{Re}(s)\le 1$ cannot be done as the sum does n
 # Prerequisite
 ## Poisson's Formula
 Here is a delightful little formula;
-:::{#thm-Poisson}
+
+::: {#thm-Poisson}
 If $f$ is a function holomorphic in the strip $\{z\in \mathbb{C}:-a<\text{Im}(z)<a\}$ for some $a>0$, and also has decay at infinity $|f(z)|\le \frac{A}{1+|z|^2}$ [^1] then
 \begin{align}
 \sum_{n=-\infty}^{\infty} f(n) = \sum_{n=-\infty}^{\infty} \widehat{f}(n)
@@ -182,7 +188,11 @@ Perhaps you know what's coming next; we sum over $n=1$ to $\infty$. This yields
 \Gamma(\frac{s}{2})\pi^{-s/2}\zeta(s)
 &\overset{?}{=} \int_{0}^{\infty} \psi(t) t^{s/2}\frac{dt}{t}
 \end{align} 
-I put a ? because we've done an interchange of sum and integral which we'll have to justify. Taking this for granted now, 
+I put a ? because we've done an interchange of sum and integral which we'll have to justify. Taking this for granted now.
+
+Now, we can use @thm-Poisson 
+
+Using the $\zeta$ product formul @eq-ZetaProduct
 
 
 # Take 2: The Functional Equation
