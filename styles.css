@@ -252,3 +252,29 @@ div[id^="exm-"] {
   padding-left: 1rem;
   border-left: 2px solid #c9c5bc;
 }
+
+
+
+/* =================================
+   COLLAPSIBLE HINTS
+   ================================= */
+
+   .callout-tip {
+    border-left: 4px solid #b18d58 !important;
+    background-color: #f8f4ed !important;
+    border-radius: 4px;
+  }
+  
+  .callout-tip .callout-header {
+    color: #80643d;
+    font-family: Georgia, serif;
+    font-weight: 600;
+  }
+  
+  .callout-tip .callout-body {
+    color: #42464c;
+  }
+  
+  .callout-tip .callout-icon {
+    color: #b18d58;
+  }

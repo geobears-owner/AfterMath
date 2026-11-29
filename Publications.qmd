@@ -1,0 +1,17 @@
+---
+title: "Publications"
+description: "Preprints"
+
+listing:
+  contents: Posts/Course Notes
+  sort: "date desc"
+  type: default
+  categories: true
+  fields:
+    - title
+    - date
+    - description
+    - categories
+---
+
+SIKE!

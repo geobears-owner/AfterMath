@@ -41,14 +41,9 @@ To top it all off, in a delightful little argument, he also showed the relations
 
 ::: {#thm-Euler}
 For all $s\in \mathbb{C}$ with $\text{Re}(s)>1$, we have
-\begin{align}
-\zeta(s) &= \prod_{p\text{ prime}} \frac{1}{1-p^{-s}}
-\end{align}
-
-{#eq-ZetaProduct}
-
-
-
+$$
+\zeta(s) = \prod_{p\text{ prime}} \frac{1}{1-p^{-s}}
+$$ {#eq-ZetaProduct}
 :::
 
 ::: {.proof}
@@ -65,7 +60,9 @@ Continuing on in this fashion, and sieving out all multiples of any prime $p$, w
 \begin{align}
 \zeta(s)\prod_{p\text{ prime}} (1-p^{-s}) = 1
 \end{align}
-Proving this rigorously is not too difficult; if we define
+Proving this rigorously is not too difficult; see the details below if curious.
+
+::: {.callout-note title="Click to expand details" collapse="true"}
 \begin{align}
 T_n(s) &:= \zeta(s)\prod_{p \le n} (1-p^{-s}) 
 \end{align}
@@ -81,26 +78,28 @@ and the latter term approaches $0$ as $n \to \infty$. Hence, uniformly in this p
 \end{align}
 is justified.
 :::
+
+:::
 Treating the sum
 \begin{align}
 \frac{1}{1^s}+\frac{1}{2^s}+\cdots
 \end{align}
 directly cannot be done for $\text{Re}(s)\le 1$ cannot be done as the sum does not converge. Instead, Riemann turns to analytic continuation of the $\zeta$ function by producing a functional equation that extends the $\zeta$ function beyond the line $\text{Re}(s)=1$. To understand his proof, we need some prerequisites; the Poisson summation formula and some understanding of $\Gamma(s)$. If you are familiar with these, you can freely skip to Section 3.
 
-# Prerequisite
+# Prerequisites
 ## Poisson's Formula
 Here is a delightful little formula;
 
 ::: {#thm-Poisson}
 If $f$ is a function holomorphic in the strip $\{z\in \mathbb{C}:-a<\text{Im}(z)<a\}$ for some $a>0$, and also has decay at infinity $|f(z)|\le \frac{A}{1+|z|^2}$ [^1] then
-\begin{align}
+$$
 \sum_{n=-\infty}^{\infty} f(n) = \sum_{n=-\infty}^{\infty} \widehat{f}(n)
-\end{align}
+$$ {#eq-poisson}
 :::
 [^1]: actually $1+\epsilon$ will do.
 
 ::: {.proof}
-$\textbf{Motivation.}$ We want to use contour integration. How can we produce an integral which evaluates to $\sum_{n=-\infty}^{\infty}f(n)$? Well, using the residue theorem, it simply suffices to produce a residue of $\frac{1}{2\pi i}$ at $z=n$ for each $n$, and tack on $f(n)$. This leads us to evaluate the contour integral;
+We want to use contour integration. How can we produce an integral which evaluates to $\sum_{n=-\infty}^{\infty}f(n)$? Well, using the residue theorem, it simply suffices to produce a residue of $\frac{1}{2\pi i}$ at $z=n$ for each $n$, and tack on $f(n)$. This leads us to evaluate the contour integral;
 \begin{align}
 I_N := \int_{R_N} \frac{f(z)}{e^{2\pi i z}-1}\text{ d}z
 \end{align}
@@ -160,9 +159,12 @@ Letting $\theta(t)=\sum_{n=-\infty}^{\infty} e^{-\pi n^2 t}$ we come to the beau
 \theta(t) = \frac{1}{\sqrt{t}}\theta(1/t)
 \end{align}
 If we denote $\psi(t)=\sum_{n=1}^{\infty} e^{-\pi n^2 t}$,[^2] this can be rewritten as
-\begin{align}
+$$
 \frac{1+2\psi(t)}{1+2\psi(\frac{1}{t})} = \frac{1}{\sqrt{t}}
-\end{align}
+$$ {#eq-psi}
+
+
+
 
 [^2]: The use of $\psi$ is an unfortunate convention, as $\psi$ also stands for another function in Analytic Number Theory.
 
@@ -175,9 +177,9 @@ A friendly reminder that $\Gamma(s)$ is defined as
 for all $\text{Re}(s)>0$. In fact, it has an analytic continuation to the entire complex plane based on the formula $\Gamma(s+1)=s\Gamma(s)$ (see e.g. Stein $\&$ Shakarchi Vol 2, Chapter 6)
 
 # Take 1: The Functional Equation
-Riemann's derivation uses AI (Autistic Intelligence). Perhaps the only way I could try motivate it is to say that it is one of those things that falls out when trying to connect the $\theta$ function and $\Gamma$. Even then, this is a stretch.\\
+Riemann's derivation uses AI (Autistic Intelligence). Perhaps the only way I could try motivate it is to say that it is one of those things that falls out when trying to connect the $\theta$ function and $\Gamma$. Even then, this is a stretch.
 
-Riemann begins by substituting $u=\pi n^2 t$ into the equation for $\Gamma$;
+Let $\text{Re}(s)>1$ for the remainder of this section. Riemann begins by substituting $u=\pi n^2 t$ into the equation for $\Gamma$;
 \begin{align}
 \Gamma(\frac{s}{2}) &= \int_{0}^{\infty} e^{-u}u^{s/2} \frac{du}{u}\\
 &= \pi^{s/2}n^{s} \int_{0}^{\infty} e^{-\pi n^2 t} t^{s/2}\frac{ dt}{t}\\
@@ -188,14 +190,33 @@ Perhaps you know what's coming next; we sum over $n=1$ to $\infty$. This yields
 \Gamma(\frac{s}{2})\pi^{-s/2}\zeta(s)
 &\overset{?}{=} \int_{0}^{\infty} \psi(t) t^{s/2}\frac{dt}{t}
 \end{align} 
-I put a ? because we've done an interchange of sum and integral which we'll have to justify. Taking this for granted now.
+$\textbf{Technicality.}$ The interchange of sum and integral is valid.
 
-Now, we can use @thm-Poisson 
-
-Using the $\zeta$ product formul @eq-ZetaProduct
+::: {.callout-note title="Click to expand details" collapse="true"}
 
 
-# Take 2: The Functional Equation
+Use the equation (@eq-psi) to deduce that as $t \to 0$ then $\psi(t) \sim \frac{1}{2}t^{-1/2}$. As such, the function $G(t)=|\psi(t)t^{s/2-1}|$ is an integrable function on $[0,\infty)$ whenever $\text{Re}(s)>1$.  Now, the partial sums
+$$\left(\sum_{n=1}^{N} e^{-\pi n^2 t}\right)t^{s/2-1}$$
+are dominated by $G(t)$. As such, by the dominated convergence theorem, the interchange is justified.
+:::
 
+In an effort to use (@eq-psi) in the integral over $\int_0^{1}$ we will substitute $t=\frac{1}{u}$ (noting $\frac{du}{u}=-\frac{dt}{t}$) we get
+\begin{align}
+\Gamma(\frac{s}{2})\pi^{-s/2}\zeta(s) &= \int_{0}^{\infty} \psi(t)t^{s/2}\frac{dt}{t}\\
+&= \int_{1}^{\infty} \psi(t)t^{s/2}\frac{dt}{t} - \int_{\infty}^{1} \psi(\frac{1}{u}) u^{-s/2}\frac{du}{u}
+\end{align}
+Rearranging (@eq-psi) we get $\displaystyle \psi(\frac{1}{t})=t^{1/2}\psi(t)+\frac{t^{1/2}}{2}-\frac{1}{2}$. As such, we have
+\begin{align}
+\Gamma(\frac{s}{2})\pi^{-s/2}\zeta(s) &= \int_{1}^{\infty}  \psi(t)\left[t^{\frac{s}{2}}+t^{\frac{1-s}{2}}\right]\frac{dt}{t} + \frac{1}{2} \int_{1}^{\infty} [t^{-\frac{s-1}{2}}-t^{-\frac{s}{2}}]\frac{dt}{t}\\
+\end{align}
+Now, $\int_{1}^{\infty} x^{-a}\frac{ dx}{x}=\frac{1}{a}$ and therefore the latter integral evaluates to
+$$\frac{1}{2}\left[\frac{1}{(s-1)/2} - \frac{1}{s/2}\right] = \frac{1}{s(s-1)}$$
+As such, we conclude
+$$\Gamma(\frac{s}{2})\pi^{-s/2}\zeta(s) = \int_{1}^{\infty}  \psi(t)\left[t^{\frac{s}{2}}+t^{\frac{1-s}{2}}\right]\frac{dt}{t} - \frac{1}{s(1-s)} $$ {#eq-pre-functional}
+holds for all $\text{Re}(s)>1$. However, because $\psi(t)$ is an entire function and the integral on the RHS converges, the integral is an entire function! Therefore, the RHS is holomorphic everywhere except for the poles at $s=0,1$! $\textbf{This is our desired analytic continuation}$. For convenience, let us define
+$$\xi(s) = \Gamma(\frac{s}{2})\pi^{-s/2} \zeta(s) \cdot \frac{s(s-1)}{2}$$ {#eq-xi-def}
+This eliminates the poles in (@eq-pre-functional). Then, we have the functional equation
+$$\xi(s)=\xi(1-s)$$
+as desired.
 # Zeroes, Poles, $\zeta(2k)$ and $\zeta(-n)$
 
