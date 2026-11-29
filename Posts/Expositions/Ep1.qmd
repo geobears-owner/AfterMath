@@ -41,13 +41,42 @@ $$
 To top it all off, in a delightful little argument, he also showed the relationship between this function $\zeta(s)$ and the primes, which will begin our journey.
 
 ::: {#thm-Euler}
-For all real $s>1$, we have
+For all $s\in \mathbb{C}$ with $\text{Re}(s)>1$, we have
 \begin{align}
 \zeta(s) &= \prod_{p\text{ prime}} \frac{1}{1-p^{-s}}
 \end{align}
 :::
 
-
+::: {.proof}
+The idea is very intutive. Let $\text{Re}(s) \ge 1+\delta$ for some $\delta>0$. Then,
+\begin{align*}
+2^{-s}\zeta(s) &= \frac{1}{2^s}+\frac{1}{4^s}+\cdots\\
+(1-2^{-s})\zeta(s) &= \frac{1}{1^s}+\frac{1}{3^s}+\frac{1}{5^s}+\cdots
+\end{align*}
+where the termwise manipulation is valid because of absolute convergence. What we've done is to sieve out all multiples of $2$. However, we can again apply the same argument for multiples of $3$,
+\begin{align*}
+(1-2^{-s})(1-3^{-s})\zeta(s) &= \frac{1}{1^s}+\frac{1}{5^s}+\frac{1}{7^s}+\cdots
+\end{align*}
+Continuing on in this fashion, and sieving out all multiples of any prime $p$, we \textit{expect} that the only remaining term should be $1$ and therefore that:
+\begin{align}
+\zeta(s)\prod_{p\text{ prime}} (1-p^{-s}) = 1
+\end{align}
+Proving this rigorously is not too difficult; if we define
+\begin{align}
+T_n(s) &:= \zeta(s)\prod_{p \le n} (1-p^{-s}) 
+\end{align}
+Then our above computation shows that the only remaining terms in the series are those not divisible by primes $\le n$. In particular, we have that
+\begin{align*}
+\|T_n-1\| &\le \sum_{k=n+1}^{\infty} \left|\frac{1}{k^s}\right|\\
+&\le \left|\int_{n}^{\infty} x^{-s}\text{ d}x \right|\\
+&\le \int_{n}^{\infty} x^{-(1+\delta)}\text{ d}x
+\end{align*}
+and the latter term approaches $0$ as $n \to \infty$. Hence, for each $s$ with $\text{Re}(s) \ge 1+\delta$, $T_n(s)$ is a sequence converging to $1$, and so
+\begin{align}
+\zeta(s) = \frac{1}{\prod_{p\text{ prime}} (1-p^{-s})}
+\end{align}
+as desired.
+:::
 
 # Prerequisite
 ## Poisson's Formula
