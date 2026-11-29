@@ -100,7 +100,7 @@ I_N := \int_{R_N} \frac{f(z)}{e^{2\pi i z}-1}\text{ d}z
 \end{align}
 where $R_N$ is the contour with vertices $-(N+\frac{1}{2})-ib, (N+\frac{1}{2})-ib, (N+\frac{1}{2})+ib, -(N+\frac{1}{2})+ib$ traversed in that order for some $0<b<a$. Call the top line $L_2$ and the bottom $L_1$. The residue
 \begin{align}
-\displaystyle \text{Res}_{z=k} \frac{f(z)}{e^{2\pi i z}-1} &= \lim_{z \to k} (z-k) \frac{f(z)}{e^{2\pi i z}-1}\\
+\displaystyle \text{Res} \frac{f(z)}{e^{2\pi i z}-1} &= \lim_{z \to k} (z-k) \frac{f(z)}{e^{2\pi i z}-1}\\
 &= f(k) \lim_{z \to k} \frac{z-k}{e^{2\pi i (z-k)}-1} = \frac{f(k)}{2\pi i}
 \end{align}
 Hence, by the residue theorem,
@@ -141,9 +141,48 @@ Taking $N \to \infty$ the LHS sum converges because of the decay of $f$. This te
 \end{align}
 :::
 
+One particularly useful example is to consider $f(x)=e^{-\pi t x^2}$. THE best fact is that the Fourier transfrom of the Gaussian $e^{-\pi x^2}$ is the Gaussian. Note the general formula; if $h(x):=g(kx)$ then $\hat{h}(\xi)=\frac{1}{k}g(\frac{1}{k}\xi)$. As such, combining these two facts,
+\begin{align}
+\hat{f}(\xi) = \frac{1}{\sqrt{t}} f(\xi)
+\end{align}
+Combining this with the Poisson formula, we obtain 
+\begin{align}
+\sum_{n=-\infty}^{\infty} e^{-\pi n^2 t} = \frac{1}{\sqrt{t}} \sum_{n=-\infty}^{\infty} e^{-\pi n^2/t}
+\end{align}
+Letting $\theta(t)=\sum_{n=-\infty}^{\infty} e^{-\pi n^2 t}$ we come to the beautiful result of Jacobi;
+\begin{align}
+\theta(t) = \frac{1}{\sqrt{t}}\theta(1/t)
+\end{align}
+If we denote $\psi(t)=\sum_{n=1}^{\infty} e^{-\pi n^2 t}$,[^2] this can be rewritten as
+\begin{align}
+\frac{1+2\psi(t)}{1+2\psi(\frac{1}{t})} = \frac{1}{\sqrt{t}}
+\end{align}
+
+[^2]: The use of $\psi$ is an unfortunate convention, as $\psi$ also stands for another function in Analytic Number Theory.
+
+
 ## Analytic Continuation of $\Gamma(s)$
+A friendly reminder that $\Gamma(s)$ is defined as
+\begin{equation}
+\Gamma(s) = \int_{0}^{\infty} e^{-t}t^{s-1}\text{ d}t
+\end{equation}
+for all $\text{Re}(s)>0$. In fact, it has an analytic continuation to the entire complex plane based on the formula $\Gamma(s+1)=s\Gamma(s)$ (see e.g. Stein $\&$ Shakarchi Vol 2, Chapter 6)
 
 # Take 1: The Functional Equation
+Riemann's derivation uses AI (Autistic Intelligence). Perhaps the only way I could try motivate it is to say that it is one of those things that falls out when trying to connect the $\theta$ function and $\Gamma$. Even then, this is a stretch.\\
+
+Riemann begins by substituting $u=\pi n^2 t$ into the equation for $\Gamma$;
+\begin{align}
+\Gamma(\frac{s}{2}) &= \int_{0}^{\infty} e^{-u}u^{s/2} \frac{du}{u}\\
+&= \pi^{s/2}n^{s} \int_{0}^{\infty} e^{-\pi n^2 t} t^{s/2}\frac{ dt}{t}\\
+\therefore \Gamma(\frac{s}{2})\pi^{-s/2}n^{-s} &= \int_{0}^{\infty} e^{-\pi n^2 t} t^{s/2}\frac{dt}{t}
+\end{align}
+Perhaps you know what's coming next; we sum over $n=1$ to $\infty$. This yields
+\begin{align}
+\Gamma(\frac{s}{2})\pi^{-s/2}\zeta(s)
+&\overset{?}{=} \int_{0}^{\infty} \psi(t) t^{s/2}\frac{dt}{t}
+\end{align} 
+I put a ? because we've done an interchange of sum and integral which we'll have to justify. Taking this for granted now, 
 
 
 # Take 2: The Functional Equation
