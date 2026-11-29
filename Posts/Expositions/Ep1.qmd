@@ -1,6 +1,6 @@
 ---
 title: "Analytic Continuation of the Riemann Zeta function"
-description: "The FE for $\zeta(s)$"
+description: 'The FE for $\zeta(s)$'
 author: "Geobear"
 date: 2026-11-27
 categories: [Exposition, Number Theory]
