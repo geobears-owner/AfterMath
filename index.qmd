@@ -17,7 +17,7 @@ listing:
 <p class="eyebrow">A Math Blog Post AI</p>
 
 # Where am I?
-This is AfterMath; a blog exploring interesting topics in mathematics, physics, ML and more. The emphasis is on providing short expositions which convey the core ideas and motivation behind mathematical discoveries which I have found fascinating. In this era of AI mathematics, I've realised that what I value most about mathematics is receiving $\&$ even more in sharing understanding. Coming to understand a proof will always be a timeless joy of beautiful mathematics; no matter where those proofs come from. That is what this project is devoted towards. I hope you'll come along with me in my journey reading through pretty mathematics.
+This is AfterMath; a blog exploring interesting topics in mathematics, physics, ML and more. The emphasis is on providing short expositions which convey the core ideas and motivation behind people's mathematical discoveries which I have found fascinating. In this era of AI mathematics, I've realised that what I value most about mathematics is receiving $\&$ even more in sharing understanding. Coming to understand a proof will always be a timeless joy of beautiful mathematics; no matter where those proofs come from. That is what this project is devoted towards. I hope you'll come along with me in my journey reading through pretty mathematics.
 
 $\small$
 Yes, much of the style-CSS was made with AI, I have no qualms about that.

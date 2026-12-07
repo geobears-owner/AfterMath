@@ -346,7 +346,6 @@ $\bol{Step 2: Ruzsa Calculus.}$ Now, for any $b \in B_1$, we see that by definit
 However, now by @eq-inter and @lem-ruzsacalc part 4, we see that $X_{b_0} \sim X_b$ and $Y_{b_0} \sim Y_b$, but also by our choice $X_b \sim b \cdot Y_b$ and $X_{b_0} \sim b_0 \cdot Y_{b_0}$. As such
 $$b_0 \cdot Y_{b_0} \sim X_{b_0} \sim X_b \sim b \cdot Y_b \sim b \cdot Y_{b_0}$$
 Therefore, we may pick our set $A'=Y_{b_0}$ and $B'$ to be the set of raios $\frac{b_0}{b}$ which satisfies @thm-AMBSG.
-
 # Bourgain's Two-Source Extractors
 
 
