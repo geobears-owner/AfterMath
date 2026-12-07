@@ -24,7 +24,7 @@ Yes, much of the style-CSS was made with AI, I have no qualms about that.
 
 [Expositions](Expositions.qmd){.btn .btn-primary}
 [Course Notes](Notes.qmd){.btn .btn-primary}
-[Publications](Publications.qmd){.btn .btn-primary}
+[Research](Research.qmd){.btn .btn-primary}
 [Other Writing](Other.qmd){.btn .btn-primary}
 
 # Who are you?

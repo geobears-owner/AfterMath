@@ -1,0 +1,8 @@
+---
+title: "PNT and Consequences of RH"
+description: 'What the title says'
+author: "Geobear"
+date: 2026-11-30
+categories: [Exposition, Number Theory]
+---
+

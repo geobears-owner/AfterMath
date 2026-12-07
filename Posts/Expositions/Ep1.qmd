@@ -11,8 +11,8 @@ When I first began writing this blog post, it was two weeks after the Quasi-Riem
 This is the first of perhaps a dozen posts on $\zeta$. The first half-dozen or so aim to cover the basic classical theory of the $\zeta$ function (mostly following the books of Edwards, Titchmarsh and Apostol, but with some other references) in a (hopefully) self-contained and concise manner. Here is an outline for what is to come:
 
 1. Analytic continuation of the $\zeta$ function, 
-2. Hadamard's product formula $\&$ Von Mangoldt's Formula
-3. No zeroes on the line $\Re(s)=1$; The Prime Number Theorem
+2. Hadamard's product formula $\&$ Density of Zeroes
+3. The Prime Number Theorem and Consequences of RH
 4. Classical Zero Free Regions (Vinogradov-Korobov)
 5. The Bohr-Landau Theorem and Lindelof Hypothesis
 6. Proportion of Zeroes on $\Re(s)=\frac{1}{2}$ (Hardy, Selberg)
@@ -218,5 +218,6 @@ $$\xi(s) = \Gamma(\frac{s}{2})\pi^{-s/2} \zeta(s) \cdot \frac{s(s-1)}{2}$$ {#eq-
 This eliminates the poles in (@eq-pre-functional). Then, we have the functional equation
 $$\xi(s)=\xi(1-s)$$
 as desired.
+
 # Zeroes, Poles, $\zeta(2k)$ and $\zeta(-n)$
 

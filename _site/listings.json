@@ -2,6 +2,9 @@
   {
     "listing": "/index.html",
     "items": [
+      "/Posts/Expositions/Ep3.html",
+      "/Posts/Expositions/CLT.html",
+      "/Posts/Research/AMSIWeek1.html",
       "/Posts/Expositions/Ep1.html",
       "/Posts/Expositions/Ep2.html"
     ]
@@ -13,6 +16,8 @@
   {
     "listing": "/Expositions.html",
     "items": [
+      "/Posts/Expositions/Ep3.html",
+      "/Posts/Expositions/CLT.html",
       "/Posts/Expositions/Ep1.html",
       "/Posts/Expositions/Ep2.html"
     ]
@@ -20,5 +25,11 @@
   {
     "listing": "/Publications.html",
     "items": []
+  },
+  {
+    "listing": "/Research.html",
+    "items": [
+      "/Posts/Research/AMSIWeek1.html"
+    ]
   }
 ]

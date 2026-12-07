@@ -1,0 +1,354 @@
+---
+title: "AMSI Project: Week 1"
+description: 'Reading the literature'
+author: "Geobear"
+date: 2026-11-27
+categories: [Research, AMSI]
+---
+
+::: {.hidden}
+$$
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\bol}[1]{\textbf{#1}}
+$$
+:::
+
+This is a silly blog post which is my personal digestion (or indigestion?) of the literature around this problem and to help practice my exposition skills. This is for a research project under the AMSI Summer Research Scholarship. My shoddy research proposal covers the aims of the project.
+
+For this first week, I worked on understanding the following:
+
+1. Bourgain, Katz $\&$ Tao's finite field sum-product estimates and applications.
+2. Bourgain's construction of a $(\frac{1}{2}-\delta)n$ min-entropy two source extractor.
+3. Polynomial Freiman Ruzsa.
+4. Szemeredi's theorem for progressions of length $4$ in $\mathbb{F}_p^n$.
+5. Revising Sem 1 additive combinatorics content.
+
+I will do my best to write notes on the first three topics, but I will not go into the last item because it would be rather a waste of time (see my typo-laden [^1] notes in Course Notes) The fourth topic is not relevant so it will probably be a blog for later.
+
+[^1]: Sorry Marco.
+
+# Proof of Finite-Field Sum Product Estimates
+I followed the exposition in these [notes](https://arxiv.org/pdf/0904.2075) of Ben Green. As usual we use the notation
+\begin{align}
+A+B &= \{a+b:a \in A, b\in B \} & A \cdot B &= \{ab:a \in A, b \in B\}
+\end{align}
+where $A,B$ are subsets of a ring $R$ (typically this ring is $\Z,\Z/N\Z$ or $\F_{p}^n$)
+
+::: {#thm-bkt}
+
+## Bourgain-Katz-Tao Theorem
+
+Let $\delta>0$. Then, if $A \subseteq \F_{p}$ with $p^{\delta} \le |A| \le p^{1-\delta}$ there is some $\delta'=f(\delta)>0$ for which 
+$$
+\max(|A \cdot A|, |A+A|) \ge |A|^{1+\delta'}
+$$
+
+:::
+
+This theorem tells us that $\F_{p}$ has no approximate sub-rings, in the sense that at least one of the product or sumset must grow. 
+
+## Notation and the Ruzsa Calculus
+When looking for a contradiction, we are assuming that we have relatively small sumsets and product sets instead. In this regime, the powerful tools are Plunnecke's inequality and the Ruzsa triangle inequalities. 
+
+
+Green's $\textbf{rough notation}$ is a bit uncomfortable but it does makes arguments more readable. Green's notation goes as follows; at the start of a given argument, we will state a roughness parameter $K$ and then we say
+
+1. $X \gtrapprox Y$ if $X \ge K^{O(1)}Y$ and similarly $X \lessapprox Y$ if $X \le K^{O(1)}Y$ where the implied constant $C$ is not dependent on $X,Y$, and may change from one use of the notation to the next.
+2. $X \approx Y$ if $X \gtrapprox Y$ and $X \lessapprox Y$, in other words $K^{-O(1)}Y \le X \le K^{O(1)}Y$.
+
+For example, if our roughness parameter is $K=X^{\epsilon}$ and $Y=X^{1+3\epsilon}$ then $Y \approx X$ and $Y^2X \approx X$ too. We also say that for a roughness parameter $K$, 
+
+3. $A \sim B$ if $|A-B| \le K^{O(1)} |A|^{\frac{1}{2}} |B|^{\frac{1}{2}}$. This is equivalent to the statement that the Ruzsa distance between $A$ and $B$ is $O(\log K)$. 
+4. $\displaystyle \sigma(A)=\frac{|A+A|}{|A|}$ is called the doubling constant of a set $A$
+
+We recall the following basic facts, whose proofs can be found for quick reference in my ASC report (Lemma 1.24 and Lemma 1.25 respectively).
+
+::: {#lem-ruzsatriangle}
+
+For any sets $A,B,C$ belonging to an ambient group $G$, we have
+$$|A| |B-C| \le |A-B| |A-C| $$
+and also
+$$ |A| |B+C| \le |A+B| |A+C|$$
+:::
+
+The third piece of notation in the list is called the Ruzsa calculus, and we have various propositions involving it which will be useful (nontrivial) consequences of the Ruzsa triangle inequalities and Plunnecke's inequality, click the box to see the details.
+
+::: {#lem-ruzsacalc}
+Use rough notation with a fixed parameter $K$ and let $U,V,W$ be sets in a group $G$. 
+
+1. If $U \sim V$ then $U \sim -V$, $\sigma[U],\sigma[V] \approx 1$ and $|U| \approx |V|$.
+2. If $U \sim V$ and $V \sim W$ then $U \sim W$.
+3. Suppose that $U \sim V$ and $\sigma[W] \approx 1$, and furthermore that there exists $x$ for which $|U \cap (x+W)| \approx |U| \approx |W|$. Then, $U \sim V \sim W$.
+4. Suppose that $\sigma[U],\sigma[W]\approx 1$ and furthermore that there exists $x$ for which $|U \cap (x+W)| \approx |U| \approx |W|$. Then, $U \sim W$.
+5. If $U \sim V \sim W$ then $U \sim V+W$.
+:::
+
+::: {.callout-note title="Click to see proof" collapse="true"}
+::: {.proof}
+Green omits the proof so I had to use my brain. 4/10 would not recommend.
+
+$\bol{Part 1.}$ By the first Ruzsa triangle inequality with $A=V$, $B=C=U$, we see that
+$$ |V| |U-U| \le |U-V|  |U-V| \le K^{O(1)} |U| |V|$$
+so that $|U-U| \le K^{O(1)} |U|$ or in other words $U \sim U$. Symmetrically, we have $V \sim V$.
+
+From this, and the second Ruzsa triangle inequality with $A=-U$, $B=U$, $C=V$ we have
+$$ |-U| |U+V| \le |U-U| |-U+V| \le K^{O(1)} |U| |U|^{1/2}|V|^{1/2}$$
+so upon cancelling $|U+V| \le K^{O(1)}|U|^{1/2}|V|^{1/2}$ which is $U \sim -V$. 
+
+Therefore, combining our two results, we know $U \sim -U$ and $V \sim -V$ which gives the results $\sigma[U], \sigma[V] \approx 1$. Finally, $|V| \le |U-V| \le K^{O(1)}|U|^{1/2}|V|^{1/2}$ so that $|V| \lessapprox |U|$. This holds symmetrically for $|U|$ so that $|U| \approx |V|$ as desired. 
+
+$\bol{Part 2.}$ This is merely the Ruzsa triangle inequality.
+
+$\bol{Part 3.}$ 
+
+$\bol{Part 4.}$ This is a corollary of Part 3 applied to $U=V$ (since $\sigma[U] \approx 1$ equivalent to $|U+U| \approx |U|$ which is equivalent to $U \sim -U$ which by part 1 is equivalent to $U \sim U$).
+
+$\bol{Part 5.}$ $U-(V+W) = U-V-W$ (as sets), and so by the first triangle inequality and part 1,
+$$|-U| |(U-V)-W| \le |-U-(U-V)| |U-W| = |2U-V| |U-W| \lessapprox |2U-V| |U|$$
+Applying the first triangle inequality again
+$$|-U| |2U-V| \le |3U| |U-V| \lessapprox |3U| |U|$$
+Thus, $|2U-V| \lessapprox |3U|$ but by Plunnecke's inequality, $|3U| \lessapprox |U|$. As such,
+$$|U-(V+W)| \lessapprox |U|$$
+And since by part 1, $|U| \approx |V| \approx |W|$ so we obtain
+$$|V+W| \ge |V| \gtrapprox |U|$$
+This concludes the proof.
+:::
+:::
+
+Recall that if $A,B$ are sets in any ring then writing 
+$$r_{A,B}(x)=\#\text{ of ways of writing }x\text{ as }a+b$$
+We then have
+$$
+E(A,B) = \sum_{x \in A+B} r_{A,B}(x)^2
+$$
+However, we also have
+$$
+|A||B| = \sum_{x \in A+B} r_{A,B}(x)
+$$
+since every pair in $A \times B$ contributes one to this sum. By Cauchy-Schwarz, we thus have
+$$ 
+E(A,B) \ge \frac{|A|^2 |B|^2}{|A+B|}
+$$ {#eq-addenergy}
+
+As such, we know that small sumsets $\implies$ large additive energy. A landmark result in additive combinatorics is the famous Balog-Szemeredi-Gowers theorem which gives a partial converse direction; if two sets $A,B$ have large additive energy, we can pass to some large subsets of $A$ and $B$ which have a small sumset.
+
+::: {#thm-bsg}
+If $A,B$ are subsets of a finite abelian group $G$ such that $E(A,B) \ge \frac{|A|^2|B|^2}{K}$ then there exists sets $A' \subset A$, $B'\subset B$ for which
+
+\begin{align}
+|A'| &\gtrapprox |A| & |B'| &\gtrapprox |B|
+\end{align}
+and $A' \sim B'$. [^2]
+:::
+[^2]: Here we are using rough notation with the same parameter $K$.
+
+
+## Growth under iterated addition $\&$ multiplication
+It will be useful to study sumsets of the form 
+$$A+\xi \cdot A$$
+where we define $\xi \cdot A:=\{\xi a:a \in A\}$, for some $\xi \in \F_{p}^{\times}$. This construction is useful because when we are in a field, we can consider $\xi$ which are $\bol{ratios}$ of elements in $A$. Our first main thrust of the proof (see @lem-largepair) will be proving a weaker result; there are large sumsets $A + b \cdot A$ for some $b \in B$, whenever $A,B$ are suitably large sets in $\F_{p}$.
+
+::: {#lem-somefrequency}
+
+Let $A \subseteq \F_{p}$. Then, there exists $\textit{some}$ $\xi \in \F_{p}^{\times}$ for which
+$$|A+\xi \cdot A| \ge \frac{1}{2}\min(|A|^2,p) $$
+:::
+
+
+::: {.proof}
+From (@eq-addenergy), we have that
+$$
+|A+\xi \cdot A| \ge \frac{|A|^4}{E(A, \xi \cdot A)}
+$$
+It therefore suffices to find some $\xi$ for which there is small additive energy. Let's count solutions to:
+$$
+a_1+ \xi a_2 = a_3 + \xi a_4
+$$
+Note if $a_1 \ne a_3$ (and so $a_2 \ne a_4$) then this has exactly one solution $\xi = \frac{a_1-a_3}{a_4-a_2}$ for $\xi \ne 0$. Otherwise, if $a_1=a_3$ (and so $a_2=a_4$) then any of the $p-1$ $\xi \ne 0$ will work. Now, if we consider the additive energy over all $\xi$, then by our discussion,
+$$
+\sum_{\xi \ne 0} E(A, \xi \cdot A) = [1 \times (|A|-1)^2 |A|^2 + (p-1) \times |A|^2]
+$$
+By PHP, there is thus one $\xi$ for which
+$$ 
+E(A, \xi \cdot A) \le |A|^2 + \frac{(|A|-1)^2 |A|^2}{p-1} \le 2\max(|A|^2, \frac{|A|^4}{p})
+$$
+which concludes the proof.
+:::
+
+Whereas (@thm-bkt) states that we will get growth from one of addition or multiplication, it will turn out to be easier to first prove this weaker result showing that with a small number of additions and multiplications we get growth. This is where the magic of $\xi$ being in a field comes in.
+
+::: {#lem-growth3A}
+
+(Konyagin-Glibichuk) If $A \subseteq \F_{p}$ then we have
+$$ 
+|3A^2 - 3A^2| \ge \frac{1}{2}\min(|A|^2,p)
+$$ {#eq-growth}
+
+:::
+
+
+$\bol{Comment.}$ Looking at $|A+ \xi \cdot A|$, this sumset could be small when we have very many solutions to
+$$ a_1+\xi a_2 = a_3 + \xi a_4 $$
+that is, $\xi \in \frac{A-A}{A-A}$. In a field it is very much possible for $\frac{A-A}{A-A}$ to fill up all of $\F_{p}^{\times}$ and ruin our day. Luckily for us Konyagin and Glibichuk (KG) will combat this by adding a few more additions and multiplications in a clever way.
+
+::: {.proof}
+$\bol{Observation}.$ If $\xi \notin \frac{A-A}{A-A}$ then it is not possible for distinct pairs $(a_1,a_2)$ and $(a_3,a_4)$ to solve
+$$ a_1+\xi a_2 = a_3 + \xi a_4 $$
+This would automatically give us the growth $|A+\xi \cdot A|=|A|^2$.
+
+$\bol{Case 1.}$ Suppose $\frac{A-A}{A-A}$ is all of $\F_{p}$. Then, in particular the $\xi$ from @lem-somefrequency can be expressed as a ratio $\xi=\frac{a_1-a_3}{a_4-a_2}$. Now, to lower bound the size of a sumset you need only exhibit one type of sumset within it, and so KG's genius idea is:
+$$ 
+(a_4-a_2)(A + \xi \cdot A) = (a_4-a_2)A + (a_1-a_3)A \subset 2A^2 - 2A^2
+$$
+The desired result then follows from @lem-somefrequency. 
+
+$\bol{Case 2.}$ $\frac{A-A}{A-A} \subsetneq \F_{p}$. We can pick some $\xi \in \F_{p}$ which is not in $\frac{A-A}{A-A}$ for which $\xi+1 \in \frac{A-A}{A-A}$. This time to get $A+ (\xi+1) \cdot A$ large we can simply use our observation. Now, we have
+$$ 
+(a_4-a_2)(A + (\xi +1) \cdot A) = (a_4-a_2)A + (a_4-a_2)A + (a_1-a_3)A \subset 3A^2 - 3A^2
+$$
+:::
+
+Now that we have a way of amplifying the growth, it turns out we can fill out the whole field using iterated sum and multiplications. Indeed, we can repeatedly apply the lemma until our sumset say $|kA^k-kA^k| \ge \frac{1}{2}p$. Now, noting that if $|X| \ge \frac{1}{2}p$ then for any $t \in \F_{p}$, $t-X$ and $X$ must intersect so $t \in X+X$. As a result, we have just proven:
+
+::: {#cor-fullField}
+If $|A| \ge p^{\delta}$ then there exists $k=k(\delta)$ for which
+$$
+kA^k - kA^k =  \F_{p}
+$$
+
+:::
+
+I alluded to earlier that making large sumsets $A+b \cdot A$ will be useful later. So, let us study what happens when the sumsets
+$$|A+b \cdot A|$$
+end up being small. We want to study the set of $b \in \F_{p}$ for which this sumset is small. It turns out this set has some nice field structure!
+
+::: {#lem-algebra}
+Define $Alg_K(A)=\{\xi \in \F_{p}^{\times}: |A+ \xi \cdot A| \le K|A| \}$
+
+1. $\xi \in Alg_K(A) \Longrightarrow \xi^{-1} \in Alg_K(A)$
+2. $\xi \in Alg_K(A) \Longrightarrow -\xi \in Alg_K(A)$
+3. $\xi_1, \xi_2 \in Alg_K(A) \Longrightarrow \xi_1\xi_2 \in Alg_K(A)$
+4. $\xi_1,\xi_2 \in Alg_K(A)$ and $\xi_1 \ne -\xi_2$ $\Longrightarrow \xi_1+\xi_2 \in Alg_K(A)$
+:::
+
+::: {.proof}
+The proof is just Ruzsa calculus or logic. [^3]
+
+For the first, $A+\xi^{-1} \cdot A$ is a scaled copy of $\xi \cdot A+A$. The second follows from @lem-ruzsacalc part 1 ($A \sim -\xi \cdot A \Longrightarrow A \sim \xi \cdot A$) The third follows from the fact $A \sim \xi_2 \cdot A \Longrightarrow \xi_1 \cdot A \sim \xi_1 \xi_2 A$ and @lem-ruzsacalc part 2. The last follows from @lem-ruzsacalc part 2.
+:::
+
+[^3]: Recall the extra powers $K^C$ are coming from the Ruzsa calculus where we are dealing with $K^{C}$ not just $K$. 
+
+
+
+We now want a looser condition than in @lem-somefrequency; we want large sumsets $A+\xi \cdot A$ where we are only allowed to pick $\xi$ from a relatively large set.
+
+::: {#lem-largepair}
+If $0 \le \alpha,\beta \le 1$ with $p^{\alpha} \le |A| \le p^{1-\alpha}$ and $|B| \ge p^{\beta}$ then there exists some $b \in B$ for which
+$$
+|A+b \cdot A| \ge |A|^{1+c_{\alpha,\beta}}
+$$
+with the constant depending only on $\alpha,\beta$. 
+:::
+
+::: {.proof}
+Given our previous corollary @cor-fullField and the algebra structure on $Alg_K(A)$, the approach is natural; we want a way to grow our set $B$ into the whole of $\F_{p}$ where we can use @lem-somefrequency. 
+
+Suppose that we have some paramter $K$ and the bound $|A+b \cdot A| \le K|A|$ for all $b \in B$. We want to show that $K \ge |A|^{c_{\alpha,\beta}}$. By @cor-fullField pick $r$ (depending only on $\beta$) such that
+$$rB^r -rB^r = \F_{p}^{\times}$$
+Then, by @lem-algebra we know that $\xi \in Alg_{K^{C(\beta)}}(A)$. Combining this with @lem-somefrequency, we note that there exists $\xi$ such that
+$$K^{C(\beta)}|A| \ge |A+ \xi \cdot A| \ge \frac{1}{2}\min(|A|^2,p)$$
+Depending on if $|A| < \sqrt{p}$ or if $|A|>\sqrt{p}$ we have to use $p^{\alpha} \le |A| \le p^{1-\alpha}$ to obtain
+$$
+|A+b \cdot A| \ge |A|^{1+c_{\alpha,\beta}}
+$$
+:::
+
+## Back to the Problem
+The second main thrust of the argument is an $\bol{additive-multiplicative}$ version of the Balog-Szemeredi-Gowers theorem developed by the GOAT Bourgain.
+
+::: {#thm-AMBSG}
+Let $K$ be a given roughness parameter. Suppose $A \subset \F_{p}$ and $B \subset \F_{p}^{\times}$ are sets for which the additive energy is large;
+$$E(A,b \cdot A) \gtrapprox |A|^3$$
+for $\bol{all}$ $b \in B$.
+
+Then, there exists sets $A' \subset A$ and a set $B' \subset xB$ for some $x \in \F_{p}$, where 
+\begin{align}
+|A'| &\approx |A| & |B'| &\approx |B|
+\end{align}
+and $A' \sim b' A'$ for all $b' \in B'$.
+:::
+
+This is telling us that if $A$ has high additive energy with $\textit{scaled}$ copies $b \cdot A$ for all $b \in B$ then we can pass to large subsets $A' \subset A$ and $B' \subset xB$ (a scaled copy of $B$) for which $A'+b' \cdot A'$ is a small sumset for $\bol{every}$ $b' \in B'$.
+
+
+However, we also notice that the conclusion of this theorem is perculiar; it tells us there are small sumsets $A'+b \cdot A'$. This seems to be in `tension' with the main result of the last section, @lem-largepair which told us $A + b \cdot A$ should be big. The way out is that $A$ and $b \cdot A$ must have $\bol{small additive energy}$ for some $b$. 
+
+::: {#cor-tension}
+Let $p^{\alpha} \le |A| \le p^{1-\alpha}$ and $|B| \ge p^{\beta}$. Then, there exists $b \in B$ for which
+$$E(A, b \cdot A) \le |A|^{-c_{\alpha,\beta}}$$
+:::
+
+::: {.proof}
+Suppose this was false; that is $E(A,b\cdot A) \approx |A|^3$ for all $b \in B$ where the roughness parameter is $K=p^{o(1)}$. Then, as we described, apply @thm-AMBSG to get
+$$ |A'+b' \cdot A'| \le p^{o(1)} |A'| $$
+ for all $b' \in B'$. However, $|B'| \approx |B|$ and $|A'| \approx |A|$ so with this roughness parameter being $p^{o(1)}$ we can ensure
+$$|B'| \ge p^{\beta/2}, |A'| \ge p^{\alpha/2}$$
+for instance. Applying @lem-largepair yields a contradiction. 
+:::
+
+### Proof of @thm-bkt
+If the product set $A \cdot A$ is small, this means that the sets $a \cdot A$ as we range over each $a \in A$ must be highly overlapping. Intuitively if we have many overlapping sets, we can pick one of those sets to intersect many others. Let's make this quantitative.
+
+::: {#lem-overlap}
+(Silly lemma) Suppose $S_1,S_2,\ldots,S_k \subset S$ are sets with $|S_i| \ge \delta|S|$ for each $i=1,\ldots,k$. Then, there exists some $i$ such that $|S_i \cap S_j| \ge \frac{1}{2}\delta^2|S|$ for at least $\frac{\delta^2}{2}k$ of the indices $j$.
+:::
+
+::: {.proof}
+Green writes the double counting in a very beautiful clean way, but here's my less elegant version. [^4] It suffices to show that
+$$\sum_{i,j} |S_i \cap S_j| \ge \delta^2k^2|S|$$
+Indeed, by pigeonholing, there must then be at least one $i$ for which $\sum_j |S_i \cap S_j| \ge \delta^2 k|S|$. Since $|S_i \cap S_j|$ is at most $|S|$ the there must be at least $\frac{1}{2}\delta^2k$ values for which $|S_i \cap S_j| \ge \fra{1}{2}\delta^2|S|$.
+
+To evaluate $\sum_{i,j} |S_i \cap S_j|$ by double-counting, we instead count per element of $S$. An element $x \in S$ which appears in $m$ different sets will contribute $m^2$ to the sum. Therefore, if we let $a_1,a_2,\ldots,a_{|S|}$ denote the number of sets the elements of $S$ appear in, then we have
+
+\begin{align}
+|S| \sum_{i,j} |S_i \cap S_j| &= (\sum_{i=1}^{|S|} a_i^2)(\sum_{i=1}^{|S|} 1)\\
+&\ge (\sum_{i=1}^{S} a_i)^2\\
+&= \delta^2 k^2 |S|^2
+\end{align}
+where the last line follows by $\sum_{i=1}^{S} a_i=\sum_{i=1}^{k} S_i \ge \delta k|S|$.
+:::
+
+[^4]: Draw a table with the columns titled being sets $S_1,\ldots,S_k$ and the rows titled the elements $x_1,\ldots,x_{|S|}$ of the set to help visualise.
+
+
+$\bol{Proof of }$@thm-bkt.
+Suppose for contradiction that $|A+A|, |A \cdot A| \approx |A|$ where we use rough notation with parameter $K = p^{o(1)}$.
+
+First consider the small product sets; the sets $a \cdot A$ as $a$ ranges over $A$ all belong to $A \cdot A$, each taking up a fraction $\frac{|A|}{|A+A|}$ of it. Since we assumed $|A| \ge p^{\delta}$ for fixed $\delta$, then indeed by @lem-overlap we see that there exists $a_0 \in A$ for which
+$$|A \cap \frac{a}{a_0} \cdot A| = |a_0 \cdot A \cap a \cdot A| \approx |A|$$
+for at least $\gtrapprox |A|$ values of $a$. Now let $A'=A \cap \frac{a}{a_0}A$ and consider the small $\bol{sumsets}$. We have
+$$|A'+A'| \approx |A'|$$
+and so by @eq-addenergy we have $E(A',A') \gtrapprox |A'|^3$. Thus,
+$$E(A, \frac{a}{a_0}A) \gtrapprox |A|^3$$
+uniformly over that set of $\gtrapprox |A|$ values of $a$. Thus, finally, letting $B$ be the set of all $\frac{a}{a_0}$ we see by @cor-tension that we have a contradiction. 
+
+## Multiplicative Balog-Szemeredi-Gowers
+$\bol{Step 1. Overlap.}$ Note that for each $b \in B$ by Balog-Szemeredi there are sets $X_b,Y_b \subset A$ for which $X_b \sim b \cdot Y_b$ with $|X_b|,|Y_b| \approx |A|$ as we would like. We need to remove the $b$ dependency. For this we use @lem-overlap; the clever choice is to let $S=A \times A$ and each $S_i=X_b \times Y_b$. This way, we obtain some $b_0$ for which $\textit{both}$
+
+$$|X_b \cap X_{b_0}|, |Y_b \cap Y_{b_0}| \approx |A|$$ {#eq-inter}
+for all $b \in B_1$ a set of size $|B_1| \approx |B|$. 
+
+$\bol{Step 2: Ruzsa Calculus.}$ Now, for any $b \in B_1$, we see that by definition $X_b \sim b \cdot Y_b$ and $X_{b_0} \sim b_0 \cdot Y_{b_0}$. By @lem-ruzsacalc part 1, we see that $\sigma(X_b), \sigma(X_{b_0}), \sigma(Y_{b_0}), \sigma(Y_b) \approx 1$.
+
+However, now by @eq-inter and @lem-ruzsacalc part 4, we see that $X_{b_0} \sim X_b$ and $Y_{b_0} \sim Y_b$, but also by our choice $X_b \sim b \cdot Y_b$ and $X_{b_0} \sim b_0 \cdot Y_{b_0}$. As such
+$$b_0 \cdot Y_{b_0} \sim X_{b_0} \sim X_b \sim b \cdot Y_b \sim b \cdot Y_{b_0}$$
+Therefore, we may pick our set $A'=Y_{b_0}$ and $B'$ to be the set of raios $\frac{b_0}{b}$ which satisfies @thm-AMBSG.
+
+# Bourgain's Two-Source Extractors
+
+
+# Rest in peace Erdos
+

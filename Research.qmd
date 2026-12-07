@@ -1,9 +1,9 @@
 ---
-title: "Publications"
-description: "Preprints"
+title: "Research"
+description: "Summer Research Project and Personal Projects"
 
 listing:
-  contents: Posts/Course Notes
+  contents: Posts/Research
   sort: "date desc"
   type: default
   categories: true

@@ -14,8 +14,8 @@ website:
         text: Course Notes
       - href: Expositions.qmd
         text: Writings
-      - href: Publications.qmd
-        text: Publications
+      - href: Research.qmd
+        text: Research
       - href: Other.qmd
         text: Other Writing
 

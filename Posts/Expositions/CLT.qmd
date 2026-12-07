@@ -1,0 +1,8 @@
+---
+title: "Law of Large Numbers and the Central Limit Theorem"
+description: 'Proving CLT & LLL'
+author: "Geobear"
+date: 2026-11-30
+categories: [Exposition, Probability Theory]
+---
+
